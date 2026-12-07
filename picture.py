@@ -15,7 +15,7 @@ drawn with Pillow primitives in this file.
 """
 from PIL import Image, ImageDraw, ImageFont
 
-from day_data import BADGES, BIG_NUMBERS, EXCLUDED, PINS, REGIONS, SHORT, STORIES, TIMELINE, WHY
+from day_data import BADGES, BIG_NUMBERS, BRIEFS, EXCLUDED, FOOTER, LEGEND, PINS, SHORT, STORIES, SUBTITLE, TIMELINE, WHY
 from land_data import RINGS
 
 W = H = 1024
@@ -29,7 +29,13 @@ LINE = (203, 196, 178)
 SEA = (206, 226, 238)
 LAND = (238, 231, 199)
 
-REGION_COLORS = dict(REGIONS)
+REGION_COLORS = {
+    "EU": (196, 154, 44), "ME": (178, 84, 60), "AM": (84, 120, 178),
+    "AP": (64, 148, 108), "AF": (196, 130, 40), "WD": (120, 110, 160),
+}
+BAND = [("EUROPE", "EU"), ("MIDDLE EAST", "ME"), ("AMERICAS", "AM"),
+        ("ASIA-PACIFIC", "AP"), ("AFRICA", "AF"), ("WORLD", "WD")]
+TAG_LABEL = {"EU": "EU", "ME": "ME", "AM": "AM", "AP": "APAC", "AF": "AFR", "WD": "WORLD"}
 BY_NUM = {s[0]: s for s in STORIES}
 
 FONT_DIR = "/usr/share/fonts/truetype/liberation/"
@@ -216,14 +222,32 @@ def sc_dawn_wall(d, b):
     x0, y0, x1, y1 = b
     w, h = x1 - x0, y1 - y0
     # long prison wall at dawn, a watchtower, no figures
-    d.rectangle([x0 + w * 0.06, y1 - h * 0.46, x0 + w * 0.94, y1 - h * 0.14], fill=(104, 96, 88))
-    for i in range(9):
-        xx = x0 + w * (0.10 + i * 0.095)
-        d.line([xx, y1 - h * 0.46, xx, y1 - h * 0.14], fill=(88, 80, 74))
-    d.rectangle([x0 + w * 0.72, y0 + h * 0.16, x0 + w * 0.82, y1 - h * 0.14], fill=(88, 80, 74))
-    d.polygon([(x0 + w * 0.70, y0 + h * 0.16), (x0 + w * 0.84, y0 + h * 0.16), (x0 + w * 0.77, y0 + h * 0.06)], fill=(64, 58, 54))
-    d.rectangle([x0, y1 - h * 0.14, x1, y1], fill=(66, 60, 54))
-    d.ellipse([x0 + w * 0.10, y0 + h * 0.08, x0 + w * 0.24, y0 + h * 0.30], fill=(255, 206, 120))
+    wy0, wy1 = y1 - h * 0.48, y1 - h * 0.14
+    d.rectangle([x0 + w * 0.05, wy0, x0 + w * 0.95, wy1], fill=(104, 96, 88))
+    for row in range(3):  # brick courses
+        yy = wy0 + (wy1 - wy0) * row / 3
+        d.line([x0 + w * 0.05, yy, x0 + w * 0.95, yy], fill=(84, 76, 70), width=1)
+        for i in range(5):
+            xx = x0 + w * (0.14 + i * 0.17 + (0.06 if row % 2 else 0.0))
+            d.line([xx, yy, xx, yy + (wy1 - wy0) / 3], fill=(84, 76, 70), width=1)
+    d.rectangle([x0 + w * 0.05, wy0 - 3, x0 + w * 0.95, wy0], fill=(70, 64, 58))  # coping stones
+    # watchtower with a lit window and a searchlight housing
+    d.rectangle([x0 + w * 0.71, y0 + h * 0.18, x0 + w * 0.83, y1 - h * 0.14], fill=(88, 80, 74))
+    d.rectangle([x0 + w * 0.735, y0 + h * 0.24, x0 + w * 0.805, y0 + h * 0.36], fill=(255, 214, 120))
+    d.polygon([(x0 + w * 0.68, y0 + h * 0.18), (x0 + w * 0.86, y0 + h * 0.18), (x0 + w * 0.77, y0 + h * 0.05)], fill=(64, 58, 54))
+    d.ellipse([x0 + w * 0.745, y0 + h * 0.40, x0 + w * 0.775, y0 + h * 0.40 + (h * 0.05)], fill=(230, 230, 220))
+    # fence posts and wire in front of the wall
+    for i in range(7):
+        xx = x0 + w * (0.07 + i * 0.14)
+        d.line([xx, y1 - h * 0.20, xx, y1 - h * 0.05], fill=(52, 48, 44), width=2)
+    d.line([x0 + w * 0.05, y1 - h * 0.185, x0 + w * 0.95, y1 - h * 0.185], fill=(52, 48, 44), width=1)
+    d.rectangle([x0, y1 - h * 0.05, x1, y1], fill=(66, 60, 54))
+    # dawn sun and two birds
+    d.ellipse([x0 + w * 0.09, y0 + h * 0.07, x0 + w * 0.25, y0 + h * 0.32], fill=(255, 206, 120))
+    for bx, by in ((0.42, 0.16), (0.52, 0.11)):
+        cx, cy = x0 + w * bx, y0 + h * by
+        d.arc([cx - 6, cy - 3, cx, cy + 3], 300, 60, fill=(60, 56, 66), width=1)
+        d.arc([cx, cy - 3, cx + 6, cy + 3], 120, 240, fill=(60, 56, 66), width=1)
 
 
 def sc_nuclear(d, b):
@@ -327,6 +351,27 @@ def sc_spy(d, b):
     d.text((x0 + w * 0.70, y0 + h * 0.10), "MI6", font=bold(int(h * 0.20)), fill=(200, 220, 245))
 
 
+def sc_gaza(d, b):
+    scene_base(d, b, (16, 22, 44), (52, 48, 62))
+    x0, y0, x1, y1 = b
+    w, h = x1 - x0, y1 - y0
+    # night skyline: blocks, a minaret, one building lit by a strike glow
+    base = y1 - h * 0.08
+    blocks = [(0.02, 0.34), (0.16, 0.52), (0.32, 0.40), (0.62, 0.46), (0.78, 0.36), (0.90, 0.28)]
+    for fx, fh in blocks:
+        d.rectangle([x0 + w * fx, base - h * fh, x0 + w * (fx + 0.12), base], fill=(30, 32, 44))
+    mx = x0 + w * 0.52
+    d.rectangle([mx, base - h * 0.62, mx + w * 0.035, base], fill=(30, 32, 44))
+    d.polygon([(mx - w * 0.01, base - h * 0.62), (mx + w * 0.045, base - h * 0.62), (mx + w * 0.017, base - h * 0.74)], fill=(30, 32, 44))
+    for fx, fy in ((0.20, 0.30), (0.66, 0.26), (0.82, 0.18)):
+        d.rectangle([x0 + w * fx, base - h * fy, x0 + w * fx + 3, base - h * fy + 4], fill=(255, 214, 120))
+    # the glow: layered ellipses low over the rooftops
+    gx, gy = x0 + w * 0.40, base - h * 0.30
+    for r, c in ((26, (150, 70, 40)), (18, (220, 120, 50)), (10, (255, 190, 90)), (5, (255, 230, 170))):
+        d.ellipse([gx - r, gy - r * 0.6, gx + r, gy + r * 0.6], fill=c)
+    d.rectangle([x0, base, x1, y1], fill=(20, 20, 28))
+
+
 def sc_lock(d, b):
     scene_base(d, b, (16, 30, 52), (30, 58, 92))
     x0, y0, x1, y1 = b
@@ -361,7 +406,7 @@ def sc_snooker(d, b):
 
 
 SCENES = [sc_mine, sc_strike, sc_tanker, sc_jet, sc_tunnel, sc_dawn_wall,
-          sc_nuclear, sc_search, sc_marbles, sc_heat, sc_spy, sc_lock, sc_snooker]
+          sc_nuclear, sc_gaza, sc_marbles, sc_heat, sc_spy, sc_search, sc_snooker]
 
 
 # ---------------------------------------------------------------- layout
@@ -370,22 +415,22 @@ def card_frame(d, box):
 
 
 def lead_card(d, num, y):
-    n, region, head, detail, src = BY_NUM[num]
+    n, region, head, detail, src = BY_NUM[num][:5]
     x0, x1 = 14, 1010
-    card_frame(d, [x0, y, x1, y + 68])
-    SCENES[num - 1](d, [x0 + 6, y + 6, x0 + 150, y + 62])
+    card_frame(d, [x0, y, x1, y + 70])
+    SCENES[num - 1](d, [x0 + 6, y + 6, x0 + 150, y + 64])
     tx = x0 + 162
-    d.text((tx, y + 5), f"{num}. {head}", font=bold(15), fill=INK)
-    d.text((tx + d.textlength(f"{num}. {head}", font=bold(15)) + 8, y + 8),
-           region, font=bold(8), fill=REGION_COLORS[region])
-    yy = draw_wrapped(d, (tx, y + 24), detail, regular(10), (52, 58, 66), x1 - tx - 10, 12, max_lines=2)
-    d.text((tx, y + 50), "WHY IT MATTERS: " + WHY[num], font=bold(9), fill=(150, 90, 10))
-    bw = badge(d, x1 - 92, y + 50, BADGES[num])
-    d.text((x1 - 98 - d.textlength(src, font=regular(8)), y + 52), src, font=regular(8), fill=MUTED)
+    d.text((tx, y + 4), f"{num}. {head}", font=bold(15), fill=INK)
+    d.text((tx + d.textlength(f"{num}. {head}", font=bold(15)) + 8, y + 7),
+           TAG_LABEL[region], font=bold(8), fill=REGION_COLORS[region])
+    draw_wrapped(d, (tx, y + 22), detail, regular(9), (52, 58, 66), x1 - tx - 10, 11, max_lines=3)
+    d.text((tx, y + 57), WHY[num], font=bold(8), fill=(150, 90, 10))
+    bw = badge(d, x1 - 92, y + 56, BADGES[num])
+    d.text((x1 - 98 - d.textlength(src, font=regular(8)), y + 58), src, font=regular(8), fill=MUTED)
 
 
 def mid_card(d, num, x, y, w):
-    n, region, head, detail, src = BY_NUM[num]
+    n, region, head, detail, src = BY_NUM[num][:5]
     card_frame(d, [x, y, x + w, y + 88])
     SCENES[num - 1](d, [x + 4, y + 4, x + w - 4, y + 34])
     d.text((x + 5, y + 37), f"{num}.", font=bold(10), fill=REGION_COLORS[region])
@@ -425,7 +470,7 @@ def draw_map(d, box):
     # marker or line can ever sit on top of a number.
     placed = []          # (x, y, r) of discs already placed
     spots = {}           # num -> (cx, cy, lx, ly, r, big)
-    for num in range(1, 37):
+    for num in range(1, 33):
         lon, lat, _place = PINS[num]
         cx, cy = project(lon, lat, box)
         big = num <= 13
@@ -479,7 +524,7 @@ def main():
     d.text((1010, 8), "SUNDAY", font=bold(15), fill=(150, 90, 10), anchor="ra")
     d.text((1010, 28), "6 DECEMBER 2026", font=bold(20), fill=NAVY, anchor="ra")
     d.rectangle([0, 62, W, 80], fill=GOLD)
-    d.text((18, 66), "36 STORIES · 6 REGIONS · EVERY STORY SOURCED AND DATE-CHECKED",
+    d.text((18, 66), SUBTITLE.replace("-", "·"),
            font=bold(12), fill=NAVY)
     d.text((1010, 66), "ONE IMAGE · THE WHOLE DAY", font=bold(12), fill=NAVY, anchor="ra")
 
@@ -497,46 +542,49 @@ def main():
     counts = {}
     for s in STORIES:
         counts[s[1]] = counts.get(s[1], 0) + 1
+    for b in BRIEFS:
+        counts[b[1]] = counts.get(b[1], 0) + 1
     x = 14
-    for name, color in REGIONS:
-        label = f"{name} {counts.get(name, 0)}"
+    for name, code in BAND:
+        label = f"{name} {counts.get(code, 0)}"
         tw = d.textlength(label, font=bold(10))
-        d.rounded_rectangle([x, y, x + tw + 16, y + 18], 4, fill=color)
+        d.rounded_rectangle([x, y, x + tw + 16, y + 18], 4, fill=REGION_COLORS[code])
         d.text((x + 8, y + 4), label, font=bold(10), fill=(255, 255, 255))
         x += tw + 24
 
     # lead cards
-    y = 172
+    y = 170
     for num in (1, 2, 3):
         lead_card(d, num, y)
-        y += 74
+        y += 76
 
     # mid cards: 4-13, two rows of five
-    y = 400
+    y = 404
     for row in range(2):
         for col in range(5):
             num = 4 + row * 5 + col
             mid_card(d, num, 14 + col * 200, y, 192)
         y += 94
 
-    # briefs 14-36: three columns
-    y = 592
+    # briefs 14-32: three columns, region tag + source on each
+    y = 598
     d.text((14, y), "THE REST OF THE DAY — IN BRIEF", font=bold(12), fill=NAVY)
     y += 18
     col_w = 332
-    for i, num in enumerate(range(14, 37)):
-        col, row = divmod(i, 8)
+    for i, (num, tag, text, src) in enumerate(BRIEFS):
+        col, row = divmod(i, 7)
         bx = 14 + col * col_w
-        by = y + row * 20
-        n, region, head, detail, src = BY_NUM[num]
-        d.text((bx, by), f"{num}.", font=bold(9), fill=REGION_COLORS[region])
-        draw_wrapped(d, (bx + 22, by), head + f"  ({src})", regular(8), (52, 58, 66),
-                     col_w - 26, 10, max_lines=2)
+        by = y + row * 21
+        d.text((bx, by), f"{num}.", font=bold(9), fill=REGION_COLORS[tag])
+        tagw = d.textlength(TAG_LABEL[tag], font=bold(7))
+        d.text((bx + 20, by + 1), TAG_LABEL[tag], font=bold(7), fill=REGION_COLORS[tag])
+        draw_wrapped(d, (bx + 24 + tagw, by), text + f" ({src})", regular(8), (52, 58, 66),
+                     col_w - 28 - tagw, 10, max_lines=2)
 
     # map + excluded
     y = 778
     draw_map(d, [14, y, 742, y + 168])
-    d.text((18, y + 4), "WHERE IT HAPPENED — PINS 1-36", font=bold(9), fill=NAVY)
+    d.text((18, y + 4), "WHERE IT HAPPENED — PINS 1-32", font=bold(9), fill=NAVY)
     ex = [754, y, 1010, y + 168]
     d.rounded_rectangle(ex, 4, fill=(255, 250, 232), outline=GOLD, width=1)
     d.text((764, y + 6), "CHECKED & LEFT OUT", font=bold(10), fill=(150, 90, 10))
@@ -557,8 +605,10 @@ def main():
         lx = min(max(cx - 62, 6), W - 130)
         draw_wrapped(d, (lx, y + 26), label, regular(7), MUTED, 124, 9, max_lines=2)
 
-    d.text((14, 1006), "Sources checked 6 Dec 2026: Reuters · AP · AFP · BBC · IAEA · Kyodo · Jiji · ABC · Kyiv Independent · Arab News",
-           font=regular(8), fill=MUTED)
+    leg1 = "BADGES: CONFIRMED = 2+ independent outlets  |  OFFICIAL = an official body's statement  |  CLAIM = one side's claim, unconfirmed"
+    leg2 = "REPORTED = a single outlet  |  DATA = official statistics  |  TODAY = scheduled for the day   ·   " + FOOTER
+    d.text((14, 992), leg1, font=bold(8), fill=NAVY)
+    d.text((14, 1006), leg2, font=regular(8), fill=MUTED)
     img.save("entry.png")
     print("wrote entry.png")
 
