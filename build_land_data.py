@@ -82,14 +82,20 @@ def main():
             if len(packed) >= 3:
                 rings.append("".join(packed))
     rings.sort(key=len, reverse=True)
+    # Pack every ring into one long blob, split over a handful of
+    # long lines: the data is identical, the file stays compact.
+    blob = "|".join(rings)
+    chunks = [blob[i: i + 4000] for i in range(0, len(blob), 4000)]
     with open(DST, "w") as fh:
         fh.write('"""Coastline rings packed as base-36 half-degree grid pairs.\n')
-        fh.write("Generated from Natural Earth 50m land by build_land_data.py;\n")
-        fh.write('each string is one ring of (x, y) pairs, 2 base-36 chars each."""\n')
-        fh.write("RINGS = [\n")
-        for r in rings:
-            fh.write('    "%s",\n' % r)
-        fh.write("]\n")
+        fh.write("Generated from Natural Earth 50m land by build_land_data.py.\n")
+        fh.write("RINGS_BLOB holds every ring joined by '|' separators, each\n")
+        fh.write('ring a run of (x, y) pairs, 2 base-36 chars per value."""\n')
+        fh.write("RINGS_BLOB = (\n")
+        for chunk in chunks:
+            fh.write('    "%s"\n' % chunk)
+        fh.write(")\n")
+        fh.write("RINGS = RINGS_BLOB.split('|')\n")
     points = sum(len(r) // 4 for r in rings)
     print("rings:", len(rings), "points:", points)
 
