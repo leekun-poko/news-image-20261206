@@ -14,7 +14,7 @@ story order (the top three with a WHY IT MATTERS line, every scene
 card with an article paragraph and a verification badge, with the
 badge legend printed in the footer), the
 remaining 19 stories as briefs with region tags and sources, a world map with numbered
-pins for all 36 stories, a UTC timeline of the day, and a
+pins for all 32 stories, a UTC timeline of the day, and a
 checked-and-excluded box showing the date discipline behind the
 selection. The masthead is white with a gold rule.
 

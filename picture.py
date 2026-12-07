@@ -5,7 +5,7 @@ the day, a strip of the day's big numbers, a region band with
 story counts, three large scene cards for the lead stories (each
 with an article paragraph, a WHY IT MATTERS line and a
 verification badge), ten smaller scene cards in story order, the
-remaining 23 stories as sourced briefs, then a bottom band with
+remaining 19 stories as sourced briefs, then a bottom band with
 a world map (numbered pins) beside the checked-and-excluded box,
 a UTC timeline strip and a footer.
 
@@ -601,7 +601,8 @@ def main():
     for i, (hh, label) in enumerate(TIMELINE):
         cx = 40 + i * 136
         d.ellipse([cx - 3, y + 5, cx + 3, y + 11], fill=NAVY)
-        d.text((cx, y + 14), hh, font=bold(8), fill=NAVY, anchor="ma")
+        if hh:
+            d.text((cx, y + 14), hh, font=bold(8), fill=NAVY, anchor="ma")
         lx = min(max(cx - 62, 6), W - 130)
         draw_wrapped(d, (lx, y + 26), label, regular(7), MUTED, 124, 9, max_lines=2)
 

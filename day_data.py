@@ -8,7 +8,7 @@ a multi-day toll is never dressed as one day's.  Badges follow
 the fixed legend printed in the image footer:
 
   CONFIRMED  two or more independent outlets (wire reprints = 1)
-  OFFICIAL   a statement by an official body or a party involved
+  OFFICIAL   an official body's statement
   CLAIM      one side's claim, not independently confirmed
   REPORTED   a single outlet's report
   DATA       official statistics or a data release
@@ -51,7 +51,7 @@ STORIES = [
      "The electoral commission declared President Adama Barrow the winner on Sunday with 39% of the vote, ahead of Ousainou Darboe on 34.5%. Gambians voted on Saturday by dropping glass marbles into drums, and turnout was 69% of the 1.1 million registered voters.",
      "IEC / Al Jazeera / AP", (-16.6, 13.5), "Banjul, The Gambia"),
     (10, "AP", "Australia swelters past 40C as heat records and fire bans spread",
-     "A heat dome over the south-east pushed Ouyen in Victoria towards a forecast 43C, with total fire bans in force and ambulance chiefs warning that heat kills more Australians than any other natural hazard. Sydney's west also passed 40C during the day.",
+     "A heat dome over the south-east pushed Sydney's west past 40C during the day, with total fire bans in force and ambulance chiefs warning that heat kills more Australians than any other natural hazard. Ouyen in Victoria was forecast to reach 43C.",
      "ABC / Bureau of Meteorology", (142.3, -35.1), "Ouyen, Australia"),
     (11, "EU", "MI6 chief accuses Russia of sabotage, assassinations and cyber attacks",
      "In her first speech, the new head of MI6 accused Russia of running sabotage, assassinations and cyber attacks across Europe, and warned that conflicts involving Russia, Iran and others are merging into one another and becoming harder to end.",
@@ -73,17 +73,17 @@ SHORT = {
     7: "The ninth IAEA ceasefire let crews repair the plant's last power line, down since 25 November.",
     8: "Israel says its strike killed Hamas's military chief; a city strike killed four, a hospital says.",
     9: "Sunday's declared count: Barrow 39%, Darboe 34.5%, in the vote cast with glass marbles and drums.",
-    10: "Ouyen in Victoria headed for 43C as fire bans spread and Sydney's west passed 40C under a heat dome.",
+    10: "Sydney's west passed 40C as fire bans spread under a heat dome; Ouyen was forecast for 43C.",
     11: "In her first speech, the MI6 chief named Russian sabotage and assassinations across Europe.",
     12: "A survey vessel opened a new deep-sea search for the jet lost in 2014 with 239 people aboard.",
     13: "Trump held off Wu's fightback to win 10-6 and the GBP 312,500 prize; Wu still becomes world No.1.",
 }
 
 BADGES = {
-    1: "CONFIRMED", 2: "CONFIRMED", 3: "CLAIM", 4: "CONFIRMED",
+    1: "REPORTED", 2: "REPORTED", 3: "CLAIM", 4: "REPORTED",
     5: "CONFIRMED", 6: "CONFIRMED", 7: "OFFICIAL", 8: "CLAIM",
-    9: "OFFICIAL", 10: "DATA", 11: "OFFICIAL", 12: "REPORTED",
-    13: "TODAY",
+    9: "OFFICIAL", 10: "REPORTED", 11: "OFFICIAL", 12: "REPORTED",
+    13: "REPORTED",
 }
 
 WHY = {
@@ -104,8 +104,8 @@ BIG_NUMBERS = [
 REGIONS = [
     ("EUROPE", 7, (196, 154, 44)),
     ("MIDDLE EAST", 7, (178, 84, 60)),
-    ("AMERICAS", 6, (84, 120, 178)),
-    ("ASIA-PACIFIC", 10, (64, 148, 108)),
+    ("AMERICAS", 7, (84, 120, 178)),
+    ("ASIA-PACIFIC", 9, (64, 148, 108)),
     ("AFRICA", 1, (196, 130, 40)),
     ("WORLD", 1, (120, 110, 160)),
 ]
@@ -124,7 +124,7 @@ BRIEFS = [
     (23, "EU", "Three migrants died in the English Channel over two days as small-boat crossings continued in winter weather.", "Horizon roundup"),
     (24, "EU", "Greece took its national tax website offline after a cyber attack, the digital governance ministry said.", "BBC"),
     (25, "EU", "France is halving the tourist visas it grants to Russian citizens, officials in Paris said.", "Roundup / AFP"),
-    (26, "AM", "US employers cut 6,000 jobs in November, far below the 90,000 gain that forecasters had expected.", "CNN via roundup"),
+    (26, "AM", "The Patriots beat the Bills 26-24 in Foxborough on Sunday, ending Buffalo's seven-game winning streak.", "Reuters / Field Level Media"),
     (27, "AM", "US funding runs out on Friday 11 December, and Democrats want limits on the Iran war written into the deal to avoid a shutdown.", "Korea Herald / wires"),
     (28, "AM", "Senate Democrat Chuck Schumer will retire in 2028, ending a run in Congress of nearly fifty years.", "New York Times"),
     (29, "AM", "Attackers pelted Maria Corina Machado's convoy with stones and bottles in western Venezuela, and nobody was reported hurt.", "Reuters via roundup"),
@@ -147,7 +147,7 @@ PINS.update({
     23: (1.5, 50.9, "English Channel"),
     24: (23.7, 38.0, "Athens, Greece"),
     25: (2.35, 48.9, "Paris, France"),
-    26: (-74.0, 40.7, "New York, USA"),
+    26: (-71.3, 42.1, "Foxborough, USA"),
     27: (-77.0, 38.9, "Washington DC, USA"),
     28: (-73.9, 42.7, "New York state, USA"),
     29: (-71.7, 10.6, "Maracaibo, Venezuela"),
@@ -156,15 +156,20 @@ PINS.update({
     32: (-122.4, 37.8, "San Francisco, USA"),
 })
 
+# Timeline: only two entries carry a Z time, because only those
+# two have a sourced clock time (see production-log.md).  The
+# other six are shown in order only, with no time label: their
+# earlier labels were invented, and the Fujian fire's 03Z was
+# flatly wrong (the fire began 15:50Z on 4 December).
 TIMELINE = [
-    ("00Z", "plant power line restored"),
-    ("03Z", "Fujian tunnel fire"),
-    ("06Z", "Ukraine counts Saturday's toll"),
-    ("09Z", "Iran's Hormuz claim"),
-    ("13Z", "Hasan executed in Texas"),
-    ("15Z", "drone hits Riyadh tower"),
+    ("", "plant power line restored"),
+    ("", "Fujian tunnel fire"),
+    ("", "Ukraine counts Saturday's toll"),
+    ("", "Iran's Hormuz claim"),
+    ("", "Hasan executed in Texas"),
+    ("", "drone hits Riyadh tower"),
     ("18Z", "Gambia result declared"),
-    ("21Z", "Trump takes the UK title"),
+    ("22Z", "Trump takes the UK title"),
 ]
 
 EXCLUDED = [
