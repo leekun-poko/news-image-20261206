@@ -250,6 +250,24 @@ def sc_dawn_wall(d, b):
         d.arc([cx, cy - 3, cx + 6, cy + 3], 120, 240, fill=(60, 56, 66), width=1)
 
 
+def sc_capitol(d, b):
+    scene_base(d, b, (70, 92, 140), (168, 182, 200))
+    x0, y0, x1, y1 = b
+    w, h = x1 - x0, y1 - y0
+    # the Capitol: dome, drum and a columned block
+    cx = x0 + w * 0.50
+    base = y1 - h * 0.10
+    d.rectangle([x0 + w * 0.14, base - h * 0.30, x1 - w * 0.14, base], fill=(226, 224, 216))
+    for i in range(7):
+        xx = x0 + w * (0.20 + i * 0.10)
+        d.rectangle([xx, base - h * 0.30, xx + 3, base], fill=(178, 176, 168))
+    d.rectangle([x0 + w * 0.10, base - h * 0.34, x1 - w * 0.10, base - h * 0.30], fill=(206, 204, 196))
+    d.rectangle([cx - w * 0.13, base - h * 0.52, cx + w * 0.13, base - h * 0.34], fill=(226, 224, 216))
+    d.pieslice([cx - w * 0.15, base - h * 0.78, cx + w * 0.15, base - h * 0.40], 180, 360, fill=(150, 168, 190))
+    d.rectangle([cx - 1, base - h * 0.82, cx + 1, base - h * 0.72], fill=(90, 100, 116))
+    d.rectangle([x0, base, x1, y1], fill=(96, 110, 84))
+
+
 def sc_nuclear(d, b):
     scene_base(d, b, (64, 84, 108), (168, 178, 188))
     x0, y0, x1, y1 = b
@@ -405,7 +423,7 @@ def sc_snooker(d, b):
     d.line([x0 + w * 0.80, y0 + h * 0.60, x0 + w * 0.97, y0 + h * 0.18], fill=(196, 150, 90), width=3)
 
 
-SCENES = [sc_mine, sc_strike, sc_tanker, sc_jet, sc_tunnel, sc_dawn_wall,
+SCENES = [sc_mine, sc_strike, sc_tanker, sc_jet, sc_tunnel, sc_capitol,
           sc_nuclear, sc_gaza, sc_marbles, sc_heat, sc_spy, sc_search, sc_snooker]
 
 

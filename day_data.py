@@ -2,8 +2,8 @@
 
 Final set: 32 stories - 13 scene cards, then 19 briefs.  Every
 figure below was cross-checked against the reporting named in
-SRC at build time on the evening of 7 December, after the news
-day had closed in every time zone.  Ranges are stated as ranges:
+SRC at build time on the evening of 7 December (JST), as the
+news day closed across time zones.  Ranges are stated as ranges:
 a multi-day toll is never dressed as one day's.  Badges follow
 the fixed legend printed in the image footer:
 
@@ -35,12 +35,12 @@ STORIES = [
     (4, "ME", "US says another American aircraft likely downed the F-16 near Hormuz",
      "The US military said a preliminary assessment points to another US aircraft having brought down the Air Force F-16 near the strait on Friday. The pilot ejected safely and was picked up by an uncrewed surface vessel, in what commanders called a first for a combat rescue.",
      "Reuters / US military", (57.0, 25.5), "Gulf of Oman"),
-    (5, "AP", "Truck fire in China highway tunnel kills 26, most of them bus passengers",
-     "A truck caught fire near midnight inside the Jikeng tunnel on the Shenhai Expressway in Fujian, and the smoke trapped a following bus. Twenty-six people died and about 40 others were hurt in one of the deadliest road disasters in China in recent years.",
-     "Xinhua / Jiji / AP via press", (118.0, 25.4), "Fujian, China"),
-    (6, "AM", "Fort Hood gunman executed by firing squad, a US military first since 1961",
-     "Hasan, an Army psychiatrist who murdered 13 people and wounded 32 at Fort Hood in 2009, was executed by firing squad in Texas. It was the first execution carried out by the US military since 1961, and it closed a case that had lasted seventeen years.",
-     "AP / CNN via Japanese press", (-97.8, 31.1), "Fort Hood, Texas"),
+    (5, "AP", "Fujian orders safety crackdown as tunnel-fire injured stabilise",
+     "Doctors said on Sunday that the three most seriously injured passengers are stabilising and the other seven are improving. The fire, in the Jikeng tunnel late on Friday, killed 26 people on a trapped bus; Fujian's party chief has ordered stricter safety measures and police have detained five people, including both drivers.",
+     "Xinhua / China Daily", (118.0, 25.4), "Fujian, China"),
+    (6, "AM", "US funding expires Friday as Democrats demand Iran-war limits",
+     "Government funding runs out on Friday 11 December, and Democrats are demanding that limits on the war against Iran be written into the deal that would keep the government open. Without an agreement in Congress this week, the United States faces a shutdown.",
+     "Korea Herald / wires", (-77.0, 38.9), "Washington DC, USA"),
     (7, "EU", "Zaporizhzhia plant reconnected under the ninth IAEA ceasefire",
      "Engineers restored the Zaporizhzhia plant's last external power line under the ninth local ceasefire the IAEA has brokered around the site. The line had been down since 25 November, and the agency called the repair vital for nuclear safety at Europe's largest plant.",
      "IAEA / Kyiv Independent", (34.6, 47.5), "Zaporizhzhia, Ukraine"),
@@ -68,8 +68,8 @@ STORIES = [
 # sentences only, sized to fit without truncation.
 SHORT = {
     4: "A US assessment says another American aircraft likely downed the jet; a drone boat rescued the pilot.",
-    5: "A truck fire trapped a bus in smoke inside Fujian's Jikeng tunnel; 26 died and about 40 were hurt.",
-    6: "Hasan murdered 13 people at Fort Hood in 2009; the firing squad was a US military first since 1961.",
+    5: "The ten injured are stabilising, doctors said; five people are detained over the fire that killed 26.",
+    6: "Funding expires Friday 11 December; Democrats want Iran-war limits written into the deal.",
     7: "The ninth IAEA ceasefire let crews repair the plant's last power line, down since 25 November.",
     8: "Israel says its strike killed Hamas's military chief; a city strike killed four, a hospital says.",
     9: "Sunday's declared count: Barrow 39%, Darboe 34.5%, in the vote cast with glass marbles and drums.",
@@ -81,7 +81,7 @@ SHORT = {
 
 BADGES = {
     1: "REPORTED", 2: "REPORTED", 3: "CLAIM", 4: "REPORTED",
-    5: "CONFIRMED", 6: "CONFIRMED", 7: "OFFICIAL", 8: "CLAIM",
+    5: "CONFIRMED", 6: "REPORTED", 7: "OFFICIAL", 8: "CLAIM",
     9: "OFFICIAL", 10: "REPORTED", 11: "OFFICIAL", 12: "REPORTED",
     13: "REPORTED",
 }
@@ -125,12 +125,12 @@ BRIEFS = [
     (24, "EU", "Greece took its national tax website offline after a cyber attack, the digital governance ministry said.", "BBC"),
     (25, "EU", "France is halving the tourist visas it grants to Russian citizens, officials in Paris said.", "Roundup / AFP"),
     (26, "AM", "The Patriots beat the Bills 26-24 in Foxborough on Sunday, ending Buffalo's seven-game winning streak.", "Reuters / Field Level Media"),
-    (27, "AM", "US funding runs out on Friday 11 December, and Democrats want limits on the Iran war written into the deal to avoid a shutdown.", "Korea Herald / wires"),
-    (28, "AM", "Senate Democrat Chuck Schumer will retire in 2028, ending a run in Congress of nearly fifty years.", "New York Times"),
-    (29, "AM", "Attackers pelted Maria Corina Machado's convoy with stones and bottles in western Venezuela, and nobody was reported hurt.", "Reuters via roundup"),
-    (30, "AM", "Former US security adviser John Bolton was sentenced to prison, closing a case that ran through the autumn.", "CNN via Japanese press"),
-    (31, "AM", "El Nino rains have flooded parts of Ecuador 119 times since August, and two emergency shelters have opened in Esmeraldas.", "El Universo via roundup"),
-    (32, "WD", "Findings by OpenAI and Anthropic on AI-assisted attacks have prompted an official US warning on encryption.", "BBC / Vietnam News"),
+    (27, "AM", "Senate Democrat Chuck Schumer will retire in 2028, ending a run in Congress of nearly fifty years.", "New York Times"),
+    (28, "AM", "Attackers pelted Maria Corina Machado's convoy with stones and bottles in western Venezuela, and nobody was reported hurt.", "Reuters via roundup"),
+    (29, "AM", "Former US security adviser John Bolton was sentenced to prison, closing a case that ran through the autumn.", "CNN via Japanese press"),
+    (30, "AM", "El Nino rains have flooded parts of Ecuador 119 times since August, and two emergency shelters have opened in Esmeraldas.", "El Universo via roundup"),
+    (31, "WD", "Findings by OpenAI and Anthropic on AI-assisted attacks have prompted an official US warning on encryption.", "BBC / Vietnam News"),
+    (32, "AM", "Flood warnings were lifted across Southern California on Sunday, but mudslide warnings stayed by the burn scars.", "weather.com / NWS"),
 ]
 
 PINS = {s[0]: (s[5][0], s[5][1], s[6]) for s in STORIES}
@@ -148,12 +148,12 @@ PINS.update({
     24: (23.7, 38.0, "Athens, Greece"),
     25: (2.35, 48.9, "Paris, France"),
     26: (-71.3, 42.1, "Foxborough, USA"),
-    27: (-77.0, 38.9, "Washington DC, USA"),
-    28: (-73.9, 42.7, "New York state, USA"),
-    29: (-71.7, 10.6, "Maracaibo, Venezuela"),
-    30: (-77.1, 39.0, "Maryland, USA"),
-    31: (-79.7, 1.0, "Esmeraldas, Ecuador"),
-    32: (-122.4, 37.8, "San Francisco, USA"),
+    27: (-73.9, 42.7, "New York state, USA"),
+    28: (-71.7, 10.6, "Maracaibo, Venezuela"),
+    29: (-77.1, 39.0, "Maryland, USA"),
+    30: (-79.7, 1.0, "Esmeraldas, Ecuador"),
+    31: (-122.4, 37.8, "San Francisco, USA"),
+    32: (-118.2, 34.1, "Los Angeles, USA"),
 })
 
 # Timeline: only two entries carry a Z time, because only those
@@ -166,7 +166,7 @@ TIMELINE = [
     ("", "Fujian tunnel fire"),
     ("", "Ukraine counts Saturday's toll"),
     ("", "Iran's Hormuz claim"),
-    ("", "Hasan executed in Texas"),
+    ("", "funding fight in Congress"),
     ("", "drone hits Riyadh tower"),
     ("18Z", "Gambia result declared"),
     ("22Z", "Trump takes the UK title"),
